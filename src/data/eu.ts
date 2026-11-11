@@ -42,9 +42,9 @@ export type CountryOpportunity = CountryRecord & {
 export const SITE_TITLE = "FSD Delay Clock";
 export const SITE_DOMAIN = "fsddelay.org";
 export const SITE_DESCRIPTION =
-	"Europe's FSD approval clock. Ten of 27 EU countries have moved. A vote may come 1 December.";
+	"Europe's FSD approval clock. Eleven of 27 EU countries have moved. A vote may come 1 December.";
 
-export const TODAY_ISO = "2026-10-26";
+export const TODAY_ISO = "2026-11-11";
 export const DUTCH_APPROVAL_DATE = "2026-04-10";
 export const PROCESS_STARTED_APPROX = "2024-10-01";
 export const DUTCH_APPROVAL_MOMENT = "2026-04-10T00:00:00Z";
@@ -56,7 +56,7 @@ export const REPORTED_TCMV_NEXT_VOTE_DATE = "2026-12-01";
 
 export const EU_ROAD_DEATHS_2025 = 19_400;
 export const EU_MEMBER_STATES = 27;
-export const APPROVED_MEMBER_STATES = 10;
+export const APPROVED_MEMBER_STATES = 11;
 
 export const defaultScenario: Scenario = {
 	teslaShareWithinBev: 20,
@@ -144,12 +144,12 @@ export const countries: CountryRecord[] = [
 	{ code: "RO", name: "Romania", fatalities2023: 1545, fatalitiesPerMillion2023: 81, bevFleetShare2024: 0.587, population2025: 19043151, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
 	{ code: "SI", name: "Slovenia", fatalities2023: 82, fatalitiesPerMillion2023: 39, bevFleetShare2024: 1.355, population2025: 2130850, approval: "national-approval", leadBody: "AVP / Slovenian Traffic Safety Agency" },
 	{ code: "SK", name: "Slovakia", fatalities2023: 266, fatalitiesPerMillion2023: 49, bevFleetShare2024: 0.537, population2025: 5419451, approval: "national-approval", leadBody: "Slovak Ministry of Transport" },
-	{ code: "FI", name: "Finland", fatalities2023: 185, fatalitiesPerMillion2023: 33, bevFleetShare2024: 3.236, population2025: 5635971, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
+	{ code: "FI", name: "Finland", fatalities2023: 185, fatalitiesPerMillion2023: 33, bevFleetShare2024: 3.236, population2025: 5635971, approval: "national-approval", leadBody: "Traficom / Finnish Transport and Communications Agency" },
 	{ code: "SE", name: "Sweden", fatalities2023: 229, fatalitiesPerMillion2023: 22, bevFleetShare2024: 7.198, population2025: 10587710, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
 ];
 
 export const institutionTrack = [
-	{ stage: "National approvals", title: "10 of 27 have moved", body: "Netherlands, Lithuania, Estonia, Denmark, Belgium, Slovenia, Czechia, Croatia, Slovakia, Latvia." },
+	{ stage: "National approvals", title: "11 of 27 have moved", body: "Netherlands, Lithuania, Estonia, Denmark, Belgium, Slovenia, Czechia, Croatia, Slovakia, Latvia, Finland." },
 	{ stage: "European Commission", title: "EU-wide use is still blocked", body: "RDW says the file still needs a Commission step." },
 	{ stage: "Member states", title: "A vote may come 1 December", body: "EU-wide validity needs a majority vote in committee. 6 October was talks only. Next window: 1 December." },
 ];
@@ -168,6 +168,7 @@ export const timeline = [
 	{ date: "6 Oct 2026", title: "No EU vote", body: "TCMV agenda gave FSD 25 minutes of discussion. No ballot." },
 	{ date: "16 Oct 2026", title: "Slovakia", body: "Ninth country. Slovak Ministry of Transport recognized the Dutch approval; rollout begins soon." },
 	{ date: "26 Oct 2026", title: "Latvia", body: "Tenth country. CSDD recognized the Dutch approval after a six-month review; rollout begins soon." },
+	{ date: "10 Nov 2026", title: "Finland", body: "Eleventh country. Traficom recognized the Dutch provisional approval. Announced on 11 November; Tesla says rollout begins soon." },
 	{ date: "1 Dec 2026", title: "Possible EU vote", body: "Next and last TCMV meeting of 2026. Until then, EU-wide use stays blocked." },
 ];
 
@@ -201,6 +202,8 @@ export const sources = [
 	{ label: "Tesla Europe on X: Now approved in Slovakia", href: "https://x.com/teslaeurope", note: "On 16 October 2026, Tesla Europe posted that FSD Supervised is now approved in Slovakia and that rollout begins soon." },
 	{ label: "Electric Vehicles: Tesla FSD approved in Latvia, the 10th EU country to back Dutch ruling", href: "https://eletric-vehicles.com/tesla/tesla-fsd-approved-in-latvia-the-10th-eu-country-to-back-dutch-ruling/", note: "On 26 October 2026, Latvia's Road Traffic Safety Directorate (CSDD) recognized the Dutch RDW provisional approval, six months after Tesla filed its request on 13 April." },
 	{ label: "Investing.com: Tesla's FSD system receives approval in Latvia", href: "https://www.investing.com/news/stock-market-news/teslas-fsd-system-receives-approval-in-latvia-93CH-4972060", note: "Reported Tesla's 26 October 2026 post that FSD Supervised is now approved in Latvia and that rollout begins soon." },
+	{ label: "Traficom: Tesla’s driver assistance system is now permitted on Finnish roads", href: "https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads", note: "Traficom announced on 11 November 2026 that it recognized the Dutch provisional type approval on 10 November, allowing Tesla Assisted Driving to be used as a driver assistance system in Finland." },
+	{ label: "Tesla Europe on X: Now approved in Finland", href: "https://x.com/teslaeurope/status/2120400770952745439", note: "On 11 November 2026, Tesla Europe announced approval in Finland and said rollout begins soon." },
 	{ label: "EU sets no Tesla FSD vote for May 5, Dutch to brief in 20-minute slot", href: "https://eletric-vehicles.com/tesla/eu-sets-no-tesla-fsd-vote-for-may-5-dutch-to-brief-in-20-minute-slot/", note: "Secondary reporting published 17 April 2026, citing a European Commission draft agenda screenshot, says 5 May 2026 is an Article 39 update slot and that the next scheduled TCMV meeting is 30 June 2026." },
 	{ label: "European Commission: EU road deaths drop by 3% in 2025", href: "https://transport.ec.europa.eu/news-events/news/eu-road-deaths-drop-3-2025-2026-03-24_en", note: "The Commission reported around 19,400 road deaths across the EU in 2025." },
 	{ label: "Eurostat demo_gind", href: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=JAN&time=2025", note: "Population on 1 January 2025." },
