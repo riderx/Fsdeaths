@@ -42,7 +42,7 @@ export type CountryOpportunity = CountryRecord & {
 export const SITE_TITLE = "FSD Delay Clock";
 export const SITE_DOMAIN = "fsddelay.org";
 export const SITE_DESCRIPTION =
-	"Europe's FSD approval clock. Eleven of 27 EU countries have moved. A vote may come 15 December.";
+	"Europe's FSD approval clock. Twelve of 27 EU countries have moved. A vote may come 15 December.";
 
 export const TODAY_ISO = "2026-12-04";
 export const DUTCH_APPROVAL_DATE = "2026-04-10";
@@ -56,7 +56,7 @@ export const REPORTED_TCMV_NEXT_VOTE_DATE = "2026-12-15";
 
 export const EU_ROAD_DEATHS_2025 = 19_400;
 export const EU_MEMBER_STATES = 27;
-export const APPROVED_MEMBER_STATES = 11;
+export const APPROVED_MEMBER_STATES = 12;
 
 export const defaultScenario: Scenario = {
 	teslaShareWithinBev: 20,
@@ -130,7 +130,7 @@ export const countries: CountryRecord[] = [
 	{ code: "ES", name: "Spain", fatalities2023: 1806, fatalitiesPerMillion2023: 38, bevFleetShare2024: 0.78, population2025: 49128297, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
 	{ code: "FR", name: "France", fatalities2023: 3154, fatalitiesPerMillion2023: 46, bevFleetShare2024: 2.849, population2025: 68882600, approval: "pending-eu-vote", leadBody: "4 Dec 2026: France says it will vote yes if there is a ballot on 15 Dec" },
 	{ code: "HR", name: "Croatia", fatalities2023: 274, fatalitiesPerMillion2023: 71, bevFleetShare2024: 0.505, population2025: 3874350, approval: "national-approval", leadBody: "Croatian national approval" },
-	{ code: "IT", name: "Italy", fatalities2023: 3039, fatalitiesPerMillion2023: 52, bevFleetShare2024: 0.676, population2025: 58943464, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
+	{ code: "IT", name: "Italy", fatalities2023: 3039, fatalitiesPerMillion2023: 52, bevFleetShare2024: 0.676, population2025: 58943464, approval: "national-approval", leadBody: "MIT / Motorizzazione Civile" },
 	{ code: "CY", name: "Cyprus", fatalities2023: 34, fatalitiesPerMillion2023: 36, bevFleetShare2024: 0.512, population2025: 982966, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
 	{ code: "LV", name: "Latvia", fatalities2023: 138, fatalitiesPerMillion2023: 73, bevFleetShare2024: 1.172, population2025: 1860565, approval: "national-approval", leadBody: "CSDD (Road Traffic Safety Directorate)" },
 	{ code: "LT", name: "Lithuania", fatalities2023: 159, fatalitiesPerMillion2023: 56, bevFleetShare2024: 0.91, population2025: 2890664, approval: "national-approval", leadBody: "Lithuanian transport authorities" },
@@ -149,7 +149,7 @@ export const countries: CountryRecord[] = [
 ];
 
 export const institutionTrack = [
-	{ stage: "National approvals", title: "11 of 27 have moved", body: "Netherlands, Lithuania, Estonia, Denmark, Belgium, Slovenia, Czechia, Croatia, Slovakia, Latvia, Finland." },
+	{ stage: "National approvals", title: "12 of 27 have moved", body: "Netherlands, Lithuania, Estonia, Denmark, Belgium, Slovenia, Czechia, Croatia, Slovakia, Latvia, Finland, Italy." },
 	{ stage: "European Commission", title: "EU-wide use is still blocked", body: "RDW says the file still needs a Commission step." },
 	{ stage: "Member states", title: "A vote may come 15 December", body: "EU-wide validity needs a majority vote in committee. 6 October was talks only. On 4 December France said it will vote yes if there is a vote on 15 December. Next window: 15 December." },
 ];
@@ -169,6 +169,7 @@ export const timeline = [
 	{ date: "16 Oct 2026", title: "Slovakia", body: "Ninth country. Slovak Ministry of Transport recognized the Dutch approval; rollout begins soon." },
 	{ date: "26 Oct 2026", title: "Latvia", body: "Tenth country. CSDD recognized the Dutch approval after a six-month review; rollout begins soon." },
 	{ date: "10 Nov 2026", title: "Finland", body: "Eleventh country. Traficom recognized the Dutch provisional approval. Announced on 11 November; Tesla says rollout begins soon." },
+	{ date: "19 Nov 2026", title: "Italy", body: "Twelfth country. Motorizzazione recognized the Dutch provisional type approval for Tesla Assisted Driving. Ministry announced on 20 November." },
 	{ date: "4 Dec 2026", title: "France on EU vote", body: "The transport ministry said France will back EU deployment at the next committee vote if there is a ballot on 15 December. Not national approval on French roads." },
 	{ date: "15 Dec 2026", title: "Possible EU vote", body: "120th TCMV meeting lists Dutch Tesla Assisted Driving with possible vote. The ballot is not confirmed. Until then, EU-wide use stays blocked." },
 ];
@@ -206,6 +207,7 @@ export const sources = [
 	{ label: "Electric Vehicles: Tesla FSD approved in Latvia, the 10th EU country to back Dutch ruling", href: "https://eletric-vehicles.com/tesla/tesla-fsd-approved-in-latvia-the-10th-eu-country-to-back-dutch-ruling/", note: "On 26 October 2026, Latvia's Road Traffic Safety Directorate (CSDD) recognized the Dutch RDW provisional approval, six months after Tesla filed its request on 13 April." },
 	{ label: "Investing.com: Tesla's FSD system receives approval in Latvia", href: "https://www.investing.com/news/stock-market-news/teslas-fsd-system-receives-approval-in-latvia-93CH-4972060", note: "Reported Tesla's 26 October 2026 post that FSD Supervised is now approved in Latvia and that rollout begins soon." },
 	{ label: "Traficom: Tesla’s driver assistance system is now permitted on Finnish roads", href: "https://www.traficom.fi/en/news/teslas-driver-assistance-system-now-permitted-finnish-roads", note: "Traficom announced on 11 November 2026 that it recognized the Dutch provisional type approval on 10 November, allowing Tesla Assisted Driving to be used as a driver assistance system in Finland." },
+	{ label: "Italian Ministry of Infrastructure and Transport: MIT clears Tesla assisted driving system", href: "https://mit.gov.it/index.php/comunicazione/news/guida-assistita-libera-del-mit-al-sistema-tesla", note: "News published 20 November 2026: on 19 November 2026 Italy's Motorizzazione recognized the Dutch provisional type approval. Italy is the twelfth EU member state to do so." },
 	{ label: "Tesla Europe on X: Now approved in Finland", href: "https://x.com/teslaeurope/status/2120400770952745439", note: "On 11 November 2026, Tesla Europe announced approval in Finland and said rollout begins soon." },
 	{ label: "EU sets no Tesla FSD vote for May 5, Dutch to brief in 20-minute slot", href: "https://eletric-vehicles.com/tesla/eu-sets-no-tesla-fsd-vote-for-may-5-dutch-to-brief-in-20-minute-slot/", note: "Secondary reporting published 17 April 2026, citing a European Commission draft agenda screenshot, says 5 May 2026 is an Article 39 update slot and that the next scheduled TCMV meeting is 30 June 2026." },
 	{ label: "European Commission: EU road deaths drop by 3% in 2025", href: "https://transport.ec.europa.eu/news-events/news/eu-road-deaths-drop-3-2025-2026-03-24_en", note: "The Commission reported around 19,400 road deaths across the EU in 2025." },
