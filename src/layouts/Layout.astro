@@ -8,12 +8,12 @@ interface Props {
 
 const {
 	title = "Europe's FSD Delay Ledger",
-	description = "Europe's FSD approval clock. Eleven of 27 EU countries have moved.",
+	description = "Europe's FSD approval clock. Twelve of 27 EU countries have moved.",
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://fsddelay.org";
 const canonicalUrl = new URL(Astro.url.pathname, `${siteUrl}/`).toString();
-const socialImageUrl = `${siteUrl}/social-card.png?v=11`;
+const socialImageUrl = `${siteUrl}/social-card.png?v=13`;
 const socialImageAlt =
 	"FSD Delay Clock share image with the headline Ministers, your clock is still running and a Tesla Model 3 at a red barrier.";
 ---
