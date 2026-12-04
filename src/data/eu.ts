@@ -42,9 +42,9 @@ export type CountryOpportunity = CountryRecord & {
 export const SITE_TITLE = "FSD Delay Clock";
 export const SITE_DOMAIN = "fsddelay.org";
 export const SITE_DESCRIPTION =
-	"Europe's FSD approval clock. Eleven of 27 EU countries have moved. A vote may come 1 December.";
+	"Europe's FSD approval clock. Eleven of 27 EU countries have moved. A vote may come 15 December.";
 
-export const TODAY_ISO = "2026-11-11";
+export const TODAY_ISO = "2026-12-04";
 export const DUTCH_APPROVAL_DATE = "2026-04-10";
 export const PROCESS_STARTED_APPROX = "2024-10-01";
 export const DUTCH_APPROVAL_MOMENT = "2026-04-10T00:00:00Z";
@@ -52,7 +52,7 @@ export const PROCESS_STARTED_MOMENT = "2024-10-01T00:00:00Z";
 export const REPORTED_TCMV_PRESENTATION_DATE = "2026-05-05";
 export const REPORTED_TCMV_EARLIEST_VOTE_DATE = "2026-06-30";
 export const REPORTED_TCMV_OCTOBER_MEETING_DATE = "2026-10-06";
-export const REPORTED_TCMV_NEXT_VOTE_DATE = "2026-12-01";
+export const REPORTED_TCMV_NEXT_VOTE_DATE = "2026-12-15";
 
 export const EU_ROAD_DEATHS_2025 = 19_400;
 export const EU_MEMBER_STATES = 27;
@@ -128,7 +128,7 @@ export const countries: CountryRecord[] = [
 	{ code: "IE", name: "Ireland", fatalities2023: 180, fatalitiesPerMillion2023: 34, bevFleetShare2024: 3.051, population2025: 5440278, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
 	{ code: "EL", name: "Greece", fatalities2023: 646, fatalitiesPerMillion2023: 62, bevFleetShare2024: 0.298, population2025: 10372335, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
 	{ code: "ES", name: "Spain", fatalities2023: 1806, fatalitiesPerMillion2023: 38, bevFleetShare2024: 0.78, population2025: 49128297, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
-	{ code: "FR", name: "France", fatalities2023: 3154, fatalitiesPerMillion2023: 46, bevFleetShare2024: 2.849, population2025: 68882600, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
+	{ code: "FR", name: "France", fatalities2023: 3154, fatalitiesPerMillion2023: 46, bevFleetShare2024: 2.849, population2025: 68882600, approval: "pending-eu-vote", leadBody: "4 Dec 2026: France says it will vote yes if there is a ballot on 15 Dec" },
 	{ code: "HR", name: "Croatia", fatalities2023: 274, fatalitiesPerMillion2023: 71, bevFleetShare2024: 0.505, population2025: 3874350, approval: "national-approval", leadBody: "Croatian national approval" },
 	{ code: "IT", name: "Italy", fatalities2023: 3039, fatalitiesPerMillion2023: 52, bevFleetShare2024: 0.676, population2025: 58943464, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
 	{ code: "CY", name: "Cyprus", fatalities2023: 34, fatalitiesPerMillion2023: 36, bevFleetShare2024: 0.512, population2025: 982966, approval: "pending-eu-vote", leadBody: "National government vote in EU committee" },
@@ -151,7 +151,7 @@ export const countries: CountryRecord[] = [
 export const institutionTrack = [
 	{ stage: "National approvals", title: "11 of 27 have moved", body: "Netherlands, Lithuania, Estonia, Denmark, Belgium, Slovenia, Czechia, Croatia, Slovakia, Latvia, Finland." },
 	{ stage: "European Commission", title: "EU-wide use is still blocked", body: "RDW says the file still needs a Commission step." },
-	{ stage: "Member states", title: "A vote may come 1 December", body: "EU-wide validity needs a majority vote in committee. 6 October was talks only. Next window: 1 December." },
+	{ stage: "Member states", title: "A vote may come 15 December", body: "EU-wide validity needs a majority vote in committee. 6 October was talks only. On 4 December France said it will vote yes if there is a vote on 15 December. Next window: 15 December." },
 ];
 
 export const timeline = [
@@ -169,7 +169,8 @@ export const timeline = [
 	{ date: "16 Oct 2026", title: "Slovakia", body: "Ninth country. Slovak Ministry of Transport recognized the Dutch approval; rollout begins soon." },
 	{ date: "26 Oct 2026", title: "Latvia", body: "Tenth country. CSDD recognized the Dutch approval after a six-month review; rollout begins soon." },
 	{ date: "10 Nov 2026", title: "Finland", body: "Eleventh country. Traficom recognized the Dutch provisional approval. Announced on 11 November; Tesla says rollout begins soon." },
-	{ date: "1 Dec 2026", title: "Possible EU vote", body: "Next and last TCMV meeting of 2026. Until then, EU-wide use stays blocked." },
+	{ date: "4 Dec 2026", title: "France on EU vote", body: "The transport ministry said France will back EU deployment at the next committee vote if there is a ballot on 15 December. Not national approval on French roads." },
+	{ date: "15 Dec 2026", title: "Possible EU vote", body: "120th TCMV meeting lists Dutch Tesla Assisted Driving with possible vote. The ballot is not confirmed. Until then, EU-wide use stays blocked." },
 ];
 
 export const methodology = [
@@ -196,7 +197,9 @@ export const sources = [
 	{ label: "Reuters: Slovenia clears Tesla FSD driver assistance", href: "https://www.reuters.com/business/slovenia-clears-teslas-fsd-driver-assistance-ahead-eu-vote-2026-09-08/", note: "Reuters reported Tesla's 7 September 2026 announcement and said Slovenia's Traffic Safety Agency confirmed by email that it had recognized the temporary type approval." },
 	{ label: "GOV.SI: Minister Vrtovec tests FSD after Slovenian approval", href: "https://www.gov.si/novice/2026-09-15-minister-vrtovec-preizkusil-fsd-slovenija-med-vodilnimi-v-evropi-pri-napredni-mobilnosti/", note: "Slovenia's government said the country is the sixth in Europe to allow FSD Supervised on its roads." },
 	{ label: "Czech Ministry of Transport: Czechia recognizes the RDW provisional approval", href: "https://md.gov.cz/Media/Media-a-tiskove-zpravy/Ceska-republika-uznala-prozatimni-schvaleni-system", note: "On 21 September 2026, the ministry said it recognized the Dutch RDW provisional approval under Article 39, making FSD Supervised usable in Czechia under those conditions." },
-	{ label: "Tesla North: EU FSD vote pushed back as 6 October agenda shows talks only", href: "https://teslanorth.com/2026/09/25/tesla-eu-supervised-fsd-vote-delay/", note: "The 119th TCMV agenda for 6 October 2026 listed FSD Supervised for 25 minutes of discussion only, pushing a potential vote to the 1 December 2026 meeting." },
+	{ label: "Tesla North: EU FSD vote pushed back as 6 October agenda shows talks only", href: "https://teslanorth.com/2026/09/25/tesla-eu-supervised-fsd-vote-delay/", note: "The 119th TCMV agenda for 6 October 2026 listed FSD Supervised for 25 minutes of discussion only, pushing a potential vote past that meeting." },
+	{ label: "French Ministry of Ecological Transition: Tesla assisted driving after adaptation", href: "https://www.ecologie.gouv.fr/presse/systeme-conduite-assistee-tesla-apres-son-adaptation-france-soutient-deploiement", note: "Press release published 4 December 2026: France will give its agreement to EU deployment at the next vote scheduled 15 December in the technical committee." },
+	{ label: "Draft agenda: 120th TCMV meeting, 15 December 2026", href: "https://circabc.europa.eu/sd/a/cd7afd62-f795-4439-b14f-f7271f3fbd57/Draft%20Agenda%20TCMV%2015.12.2026.pdf", note: "Item 4 lists further examination on the Dutch Tesla Assisted Driving decision with possible vote." },
 	{ label: "Not a Tesla App: Tesla wins approval to launch FSD (Supervised) in Croatia", href: "https://www.notateslaapp.com/news/4747/tesla-wins-approval-to-launch-fsd-supervised-in-croatia", note: "Reported in late September 2026 that Croatia recognized the Dutch RDW provisional approval, making it the eighth European country to allow FSD Supervised." },
 	{ label: "Drive Tesla: Slovakia officially approves Tesla FSD", href: "https://driveteslacanada.ca/news/tesla-fsd-slovakia-officially-approved/", note: "On 16 October 2026, Slovakia's Ministry of Transport recognized the Dutch RDW approval of FSD Supervised." },
 	{ label: "Tesla Europe on X: Now approved in Slovakia", href: "https://x.com/teslaeurope", note: "On 16 October 2026, Tesla Europe posted that FSD Supervised is now approved in Slovakia and that rollout begins soon." },

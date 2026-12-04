@@ -130,7 +130,7 @@ const renderStatusClass = (row: CountryOpportunity) =>
 					</div>
 					<p class="status__meta">
 						<span>{pendingMemberStates} still waiting</span>
-						<span>Vote may come 1 December</span>
+						<span>Vote may come 15 December</span>
 					</p>
 				</div>
 				<ol class="hero__facts">
@@ -509,11 +509,13 @@ const renderStatusClass = (row: CountryOpportunity) =>
 		<section id="vote" class="panel">
 			<div class="section-head">
 				<p class="eyebrow">Committee</p>
-				<h2>A vote may come 1 December</h2>
+				<h2>A vote may come 15 December</h2>
 				<p>
 					Eleven countries already moved.
 					EU-wide use still needs a member-state vote.
-					6 October was talks only. Next window: 1 December.
+					6 October was talks only.
+					On 4 December France said it will vote yes if there is a vote on 15 December.
+					Next window: 15 December.
 				</p>
 			</div>
 
@@ -532,7 +534,7 @@ const renderStatusClass = (row: CountryOpportunity) =>
 					</p>
 				</article>
 				<article class="committee-card">
-					<span class="committee-card__label">1 Dec 2026</span>
+					<span class="committee-card__label">15 Dec 2026</span>
 					<strong class="committee-card__value">Possible vote</strong>
 					<p>
 						{formatWhole.format(reportedVoteDelayDays)} days after Dutch approval.
@@ -540,13 +542,13 @@ const renderStatusClass = (row: CountryOpportunity) =>
 					</p>
 				</article>
 				<article class="committee-card committee-card--hot">
-					<span class="committee-card__label">Frozen by 1 Dec</span>
+					<span class="committee-card__label">Frozen by 15 Dec</span>
 					<strong class="committee-card__value" id="committee-frozen">
 						{formatLives.format(initialReportedVoteDelay)}
 						<span class="unit">lives</span>
 					</strong>
 					<p>
-						Upside left on the table from 10 April to 1 December under
+						Upside left on the table from 10 April to 15 December under
 						<span id="committee-scope">{initialScope.label}</span>.
 					</p>
 				</article>
@@ -555,7 +557,7 @@ const renderStatusClass = (row: CountryOpportunity) =>
 			<p class="footnote">
 				RDW confirms the Commission step and the member-state vote.
 				It does not publish the committee date.
-				1 December is the next window in play. It can slip.
+				15 December is the next window in play. It can slip.
 			</p>
 		</section>
 
