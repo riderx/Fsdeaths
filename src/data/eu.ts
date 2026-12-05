@@ -210,6 +210,11 @@ export const sources = [
 	{ label: "Italian Ministry of Infrastructure and Transport: MIT clears Tesla assisted driving system", href: "https://mit.gov.it/index.php/comunicazione/news/guida-assistita-libera-del-mit-al-sistema-tesla", note: "News published 20 November 2026: on 19 November 2026 Italy's Motorizzazione recognized the Dutch provisional type approval. Italy is the twelfth EU member state to do so." },
 	{ label: "Tesla Europe on X: Now approved in Finland", href: "https://x.com/teslaeurope/status/2120400770952745439", note: "On 11 November 2026, Tesla Europe announced approval in Finland and said rollout begins soon." },
 	{ label: "EU sets no Tesla FSD vote for May 5, Dutch to brief in 20-minute slot", href: "https://eletric-vehicles.com/tesla/eu-sets-no-tesla-fsd-vote-for-may-5-dutch-to-brief-in-20-minute-slot/", note: "Secondary reporting published 17 April 2026, citing a European Commission draft agenda screenshot, says 5 May 2026 is an Article 39 update slot and that the next scheduled TCMV meeting is 30 June 2026." },
+	{ label: "Regulation (EU) 2018/858, Article 39", href: "https://eur-lex.europa.eu/eli/reg/2018/858/oj", note: "Article 39(3): the Commission decides on an exemption for a new technology by implementing act under the examination procedure of Article 83(2)." },
+	{ label: "Regulation (EU) No 182/2011, Article 5", href: "https://eur-lex.europa.eu/eli/reg/2011/182/oj", note: "Under the examination procedure the committee delivers its opinion by the majority laid down in Article 16(4) and (5) TEU." },
+	{ label: "Treaty on European Union, Article 16(4)", href: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:12016M016", note: "Qualified majority: at least 55% of member states, at least 15 of them, representing at least 65% of the EU population. A blocking minority needs at least four member states." },
+	{ label: "ETSC: Q&A on EU approval of Tesla Assisted Driving", href: "https://etsc.eu/qa-eu-approval-of-tesla-assisted-driving-formerly-tesla-fsd/", note: "Published 1 December 2026. Says the countries that recognised the Dutch approval are not committed to voting yes, and that Sweden, supported by Norway and Finland, raised concerns about speed-limit behaviour." },
+	{ label: "Tesla Mag: Tesla FSD EU vote on December 15", href: "https://www.tesla-mag.com/en/tesla-fsd-eu-vote-december-15-tcmv/", note: "Updated 4 December 2026. States the 15-country, 65%-population threshold, reports France's yes, and says Germany's transport ministry wrote on 6 October that it supports a swift European approval." },
 	{ label: "European Commission: EU road deaths drop by 3% in 2025", href: "https://transport.ec.europa.eu/news-events/news/eu-road-deaths-drop-3-2025-2026-03-24_en", note: "The Commission reported around 19,400 road deaths across the EU in 2025." },
 	{ label: "Eurostat demo_gind", href: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=JAN&time=2025", note: "Population on 1 January 2025." },
 	{ label: "Eurostat road_eqs_zev", href: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/road_eqs_zev?time=2024&mot_nrg=ELC&vehicle=CAR&unit=PC", note: "Share of battery-electric passenger cars in the national fleet, 2024." },
@@ -246,4 +251,104 @@ export function daysBetween(startIso: string, endIso: string) {
 	const start = new Date(`${startIso}T00:00:00Z`).getTime();
 	const end = new Date(`${endIso}T00:00:00Z`).getTime();
 	return Math.max(0, Math.floor((end - start) / dayMs));
+}
+
+/*
+ * Committee vote math.
+ * Article 39(3) of Regulation (EU) 2018/858 sends the EU-wide decision through the
+ * examination procedure (Regulation (EU) No 182/2011, Article 5), which uses the
+ * qualified majority of Article 16(4) TEU: at least 55% of member states (15 of 27)
+ * representing at least 65% of the EU population. Thresholds count all members,
+ * so an abstention or absence works like a no. A blocking minority needs at least
+ * four countries; with fewer, the qualified majority is deemed reached.
+ */
+export const QMV_MIN_STATES = 15;
+export const QMV_MIN_POPULATION_SHARE = 65;
+export const BLOCKING_MIN_STATES = 4;
+
+/** Countries that have publicly said they will vote yes. National approval is tracked separately. */
+export const DECLARED_YES_CODES = ["FR"];
+
+/** National approvals plus declared yes votes: the count this site treats as "yes" today. */
+export const countedYesCodes = [
+	...countries.filter((country) => country.approval === "national-approval").map((country) => country.code),
+	...DECLARED_YES_CODES,
+];
+
+export const EU_POPULATION_2025 = countries.reduce((total, country) => total + country.population2025, 0);
+
+export type VoteTally = {
+	states: number;
+	populationShare: number;
+	statesShort: number;
+	populationShortPoints: number;
+	passes: boolean;
+};
+
+export function tallyVote(yesCodes: readonly string[]): VoteTally {
+	const yes = new Set(yesCodes);
+	const yesCountries = countries.filter((country) => yes.has(country.code));
+	const population = yesCountries.reduce((total, country) => total + country.population2025, 0);
+	const populationShare = (population / EU_POPULATION_2025) * 100;
+	const statesShort = Math.max(0, QMV_MIN_STATES - yesCountries.length);
+	const blockedByTooFewStates = countries.length - yesCountries.length < BLOCKING_MIN_STATES;
+	const populationShortPoints = blockedByTooFewStates
+		? 0
+		: Math.max(0, QMV_MIN_POPULATION_SHARE - populationShare);
+
+	return {
+		states: yesCountries.length,
+		populationShare,
+		statesShort,
+		populationShortPoints,
+		passes: statesShort === 0 && populationShortPoints === 0,
+	};
+}
+
+/** Every smallest set of extra countries that turns `baseCodes` into a qualified majority. */
+export function smallestWinningAdditions(baseCodes: readonly string[], excludeCodes: readonly string[] = []) {
+	const base = new Set([...baseCodes, ...excludeCodes]);
+	const candidates = countries.filter((country) => !base.has(country.code)).map((country) => country.code);
+	const results: string[][] = [];
+
+	const search = (start: number, picked: string[], size: number) => {
+		if (picked.length === size) {
+			if (tallyVote([...baseCodes, ...picked]).passes) results.push([...picked]);
+			return;
+		}
+		for (let index = start; index < candidates.length; index += 1) {
+			picked.push(candidates[index]);
+			search(index + 1, picked, size);
+			picked.pop();
+		}
+	};
+
+	for (let size = 1; size <= candidates.length; size += 1) {
+		search(0, [], size);
+		if (results.length > 0) return { size, combinations: results };
+	}
+
+	return { size: 0, combinations: results };
+}
+
+export type VoteScenario = {
+	key: string;
+	label: string;
+	note: string;
+	add: string[];
+	remove?: string[];
+};
+
+export const voteScenarios: VoteScenario[] = [
+	{ key: "today", label: "Today's count", note: "12 national approvals plus France.", add: [] },
+	{ key: "de", label: "+ Germany", note: "Germany alone gets close on people, not on countries.", add: ["DE"] },
+	{ key: "de-pl", label: "+ Germany + Poland", note: "Fifteen countries and well over 65%.", add: ["DE", "PL"] },
+	{ key: "de-se", label: "+ Germany + Sweden", note: "Fifteen countries. Misses 65% by a fraction.", add: ["DE", "SE"] },
+	{ key: "es-pl-ro", label: "No Germany: + Spain, Poland, Romania", note: "Without Germany it takes three big yeses.", add: ["ES", "PL", "RO"] },
+	{ key: "de-pl-fi-no", label: "+ Germany + Poland, Finland votes no", note: "A national approval is not a committed vote.", add: ["DE", "PL"], remove: ["FI"] },
+];
+
+export function scenarioYesCodes(scenario: VoteScenario) {
+	const removed = new Set(scenario.remove ?? []);
+	return [...countedYesCodes, ...scenario.add].filter((code) => !removed.has(code));
 }
