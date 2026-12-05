@@ -164,7 +164,9 @@ const renderStatusClass = (row: CountryOpportunity) =>
 					<div class="impact-stage__stamp" id="impact-stage-stamp">+1</div>
 					<img
 						class="impact-stage__car"
-						src="/model-3.webp"
+						src="/model-3-480.webp"
+						srcset="/model-3-480.webp 480w, /model-3.webp 900w"
+						sizes="(max-width: 760px) 6.4rem, 10rem"
 						width="900"
 						height="299"
 						alt=""
@@ -884,6 +886,18 @@ const renderStatusClass = (row: CountryOpportunity) =>
 			committeeScope.textContent = activeScope.label;
 		};
 
+		// The tick runs every 250ms but values change far less often: only touch the DOM on change.
+		const setText = (element, text) => {
+			if (element.textContent !== text) element.textContent = text;
+		};
+		const setValueWithUnit = (element, value, unit) => {
+			const html = `${value} <span class="unit">${unit}</span>`;
+			if (element.dataset.rendered !== html) {
+				element.dataset.rendered = html;
+				element.innerHTML = html;
+			}
+		};
+
 		const updateRealtimeCounters = () => {
 			const approvalSeconds = elapsedSeconds(approvalMoment);
 			const processSeconds = elapsedSeconds(processStartMoment);
@@ -896,13 +910,13 @@ const renderStatusClass = (row: CountryOpportunity) =>
 					? (processWhole + 1 - processCount) / annualPerSecond
 					: Number.POSITIVE_INFINITY;
 
-			realtimeApprovalCounter.textContent = lives.format(approvalCount);
-			realtimeProcessCounter.textContent = lives.format(processCount);
-			realtimeRate.textContent = lives.format(annualUpsideValue / 365);
-			impactNextTimer.textContent = formatCountdown(secondsUntilNextImpact);
-			sinceApproval.innerHTML = `${lives.format(approvalCount)} <span class="unit">lives</span>`;
-			sinceProcess.innerHTML = `${lives.format(processCount)} <span class="unit">lives</span>`;
-			approvalDays.textContent = whole.format(Math.floor(approvalSeconds / 86400));
+			setText(realtimeApprovalCounter, lives.format(approvalCount));
+			setText(realtimeProcessCounter, lives.format(processCount));
+			setText(realtimeRate, lives.format(annualUpsideValue / 365));
+			setText(impactNextTimer, formatCountdown(secondsUntilNextImpact));
+			setValueWithUnit(sinceApproval, lives.format(approvalCount), "lives");
+			setValueWithUnit(sinceProcess, lives.format(processCount), "lives");
+			setText(approvalDays, whole.format(Math.floor(approvalSeconds / 86400)));
 
 			if (lastProcessWhole !== null && processWhole > lastProcessWhole) {
 				triggerImpact(processWhole - lastProcessWhole);
