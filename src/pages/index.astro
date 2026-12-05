@@ -27,6 +27,15 @@ import {
 	sumEstimatedLives,
 	timeline,
 	type CountryOpportunity,
+	DECLARED_YES_CODES,
+	EU_POPULATION_2025,
+	QMV_MIN_POPULATION_SHARE,
+	QMV_MIN_STATES,
+	countedYesCodes,
+	scenarioYesCodes,
+	smallestWinningAdditions,
+	tallyVote,
+	voteScenarios,
 } from "../data/eu";
 
 const initialRanking = rankCountries(defaultScenario);
@@ -72,6 +81,67 @@ const formatLives = new Intl.NumberFormat("en-US", {
 	minimumFractionDigits: 1,
 	maximumFractionDigits: 1,
 });
+
+const formatPoints = new Intl.NumberFormat("en-US", {
+	minimumFractionDigits: 1,
+	maximumFractionDigits: 1,
+});
+const formatList = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" });
+const formatOrList = new Intl.ListFormat("en-US", { style: "long", type: "disjunction" });
+const countryName = (code: string) => countries.find((country) => country.code === code)?.name ?? code;
+
+const approvalCodes = countries
+	.filter((country) => country.approval === "national-approval")
+	.map((country) => country.code);
+const approvalsTally = tallyVote(approvalCodes);
+const todayTally = tallyVote(countedYesCodes);
+const declaredYesNames = formatList.format(DECLARED_YES_CODES.map(countryName));
+const declaredYesPoints = todayTally.populationShare - approvalsTally.populationShare;
+const gapBeforeDeclared = QMV_MIN_POPULATION_SHARE - approvalsTally.populationShare;
+const fastestPath = smallestWinningAdditions(countedYesCodes);
+const fastestShared = fastestPath.combinations.reduce<string[]>(
+	(shared, combo) => shared.filter((code) => combo.includes(code)),
+	fastestPath.combinations[0] ?? [],
+);
+const fastestPartners = fastestPath.combinations.flatMap((combo) =>
+	combo.filter((code) => !fastestShared.includes(code)),
+);
+const noGermanyPath = smallestWinningAdditions(countedYesCodes, ["DE"]);
+const noGermanyShared = noGermanyPath.combinations.reduce<string[]>(
+	(shared, combo) => shared.filter((code) => combo.includes(code)),
+	noGermanyPath.combinations[0] ?? [],
+);
+const noGermanyPartners = noGermanyPath.combinations.flatMap((combo) =>
+	combo.filter((code) => !noGermanyShared.includes(code)),
+);
+const scenarioRows = voteScenarios.map((scenario) => ({
+	...scenario,
+	tally: tallyVote(scenarioYesCodes(scenario)),
+}));
+const voteChips = [...countries]
+	.sort((left, right) => right.population2025 - left.population2025)
+	.map((country) => ({
+		code: country.code,
+		name: country.name,
+		share: (country.population2025 / EU_POPULATION_2025) * 100,
+		tag: DECLARED_YES_CODES.includes(country.code)
+			? "Said yes"
+			: country.approval === "national-approval"
+				? "Approved"
+				: "Undecided",
+		yes: countedYesCodes.includes(country.code),
+	}));
+const verdictText = (tally: ReturnType<typeof tallyVote>) => {
+	if (tally.passes) return "Passes";
+	const parts = [];
+	if (tally.statesShort > 0) {
+		parts.push(`${tally.statesShort} ${tally.statesShort === 1 ? "country" : "countries"}`);
+	}
+	if (tally.populationShortPoints > 0) {
+		parts.push(`${formatPoints.format(tally.populationShortPoints)} points of population`);
+	}
+	return `Short by ${parts.join(" and ")}`;
+};
 
 const renderStatusLabel = (row: CountryOpportunity) =>
 	row.approval === "national-approval" ? "National approval" : "Pending EU vote";
@@ -561,6 +631,163 @@ const renderStatusClass = (row: CountryOpportunity) =>
 				It does not publish the committee date.
 				15 December is the next window in play. It can slip.
 			</p>
+
+			<div class="section-head section-head--compact" id="majority">
+				<p class="eyebrow">Vote math</p>
+				<h2>{fastestPath.size} more countries can pass it</h2>
+				<p>
+					A yes needs {QMV_MIN_STATES} of {EU_MEMBER_STATES} countries holding
+					{QMV_MIN_POPULATION_SHARE}% of EU people. {APPROVED_MEMBER_STATES} approvals plus
+					{declaredYesNames} give {todayTally.states} countries and
+					{formatPoints.format(todayTally.populationShare)}%. Abstaining counts as no.
+				</p>
+			</div>
+
+			<div class="majority" data-majority>
+				<div class="majority-meters">
+					<div class="meter">
+						<div class="meter__head">
+							<span class="meter__label">Countries voting yes</span>
+							<strong class="meter__value">
+								<span data-meter-states>{todayTally.states}</span>
+								<span class="meter__goal">/ {QMV_MIN_STATES} needed</span>
+							</strong>
+						</div>
+						<div class="meter__track" aria-hidden="true">
+							<span
+								class="meter__fill"
+								data-meter-states-fill
+								style={`transform: scaleX(${todayTally.states / EU_MEMBER_STATES})`}
+							></span>
+							<span
+								class="meter__mark"
+								style={`left: ${(QMV_MIN_STATES / EU_MEMBER_STATES) * 100}%`}
+							></span>
+						</div>
+					</div>
+					<div class="meter">
+						<div class="meter__head">
+							<span class="meter__label">Share of EU people</span>
+							<strong class="meter__value">
+								<span data-meter-population>{formatPoints.format(todayTally.populationShare)}%</span>
+								<span class="meter__goal">/ {QMV_MIN_POPULATION_SHARE}% needed</span>
+							</strong>
+						</div>
+						<div class="meter__track" aria-hidden="true">
+							<span
+								class="meter__fill"
+								data-meter-population-fill
+								style={`transform: scaleX(${todayTally.populationShare / 100})`}
+							></span>
+							<span class="meter__mark" style={`left: ${QMV_MIN_POPULATION_SHARE}%`}></span>
+						</div>
+					</div>
+					<p
+						class:list={["majority-verdict", todayTally.passes && "is-pass"]}
+						aria-live="polite"
+						data-meter-verdict
+					>
+						{verdictText(todayTally)}
+					</p>
+				</div>
+
+				<div class="majority-facts">
+					<article class="committee-card">
+						<span class="committee-card__label">What {declaredYesNames} changed</span>
+						<strong class="committee-card__value">
+							+{formatPoints.format(declaredYesPoints)}
+							<span class="unit">points</span>
+						</strong>
+						<p>
+							From {formatPoints.format(approvalsTally.populationShare)}% to
+							{formatPoints.format(todayTally.populationShare)}% of EU people. The gap to
+							{QMV_MIN_POPULATION_SHARE}% shrank from {formatPoints.format(gapBeforeDeclared)} to
+							{formatPoints.format(todayTally.populationShortPoints)} points.
+						</p>
+					</article>
+					<article class="committee-card">
+						<span class="committee-card__label">Fastest yes</span>
+						<strong class="committee-card__value">
+							{formatList.format(fastestShared.map(countryName))} + 1
+						</strong>
+						<p>
+							{formatList.format(fastestShared.map(countryName))} plus
+							{formatOrList.format(fastestPartners.map(countryName))}.
+							{fastestPath.size === 2 && "No other pair gets there."}
+						</p>
+					</article>
+					<article class="committee-card">
+						<span class="committee-card__label">Without Germany</span>
+						<strong class="committee-card__value">
+							{noGermanyPath.size} more
+						</strong>
+						<p>
+							{formatList.format(noGermanyShared.map(countryName))} plus one of
+							{formatOrList.format(noGermanyPartners.map(countryName))}.
+						</p>
+					</article>
+				</div>
+
+				<h3 class="majority__title">Scenarios</h3>
+				<div class="vote-scenarios" role="group" aria-label="Vote scenarios">
+					{
+						scenarioRows.map((scenario, index) => (
+							<button
+								type="button"
+								class="vote-scenario"
+								data-vote-scenario={scenarioYesCodes(scenario).join(",")}
+								aria-pressed={index === 0 ? "true" : "false"}
+							>
+								<span class="vote-scenario__label">{scenario.label}</span>
+								<span class="vote-scenario__note">{scenario.note}</span>
+								<span class="vote-scenario__numbers">
+									{scenario.tally.states} countries ·
+									{formatPoints.format(scenario.tally.populationShare)}%
+								</span>
+								<span
+									class:list={[
+										"vote-scenario__verdict",
+										scenario.tally.passes && "is-pass",
+									]}
+								>
+									{scenario.tally.passes ? "Passes" : "Fails"}
+								</span>
+							</button>
+						))
+					}
+				</div>
+
+				<h3 class="majority__title">Build your own</h3>
+				<p class="majority__hint">Tap a country to flip its vote. Biggest first.</p>
+				<div class="vote-chips" role="group" aria-label="Countries voting yes">
+					{
+						voteChips.map((chip) => (
+							<button
+								type="button"
+								class="vote-chip"
+								data-vote-chip={chip.code}
+								aria-pressed={chip.yes ? "true" : "false"}
+							>
+								<span class="vote-chip__top">
+									<span class="vote-chip__name">{chip.name}</span>
+									<span class="vote-chip__state" aria-hidden="true">
+										{chip.yes ? "Yes" : "No"}
+									</span>
+								</span>
+								<span class="vote-chip__meta">
+									{formatPoints.format(chip.share)}% · {chip.tag}
+								</span>
+							</button>
+						))
+					}
+				</div>
+
+				<p class="footnote">
+					National approvals are counted as yes votes, but they do not bind a country's vote.
+					Germany's transport ministry has backed a swift EU approval without announcing its vote.
+					Sweden has raised concerns about speed-limit behaviour. Population: Eurostat, 1 January 2025.
+				</p>
+			</div>
 		</section>
 
 		<section id="countries" class="panel">
@@ -996,5 +1223,74 @@ const renderStatusClass = (row: CountryOpportunity) =>
 		safetyGainInput.addEventListener("input", render);
 		render();
 		window.setInterval(updateRealtimeCounters, 250);
+	</script>
+
+	<script>
+		import { EU_MEMBER_STATES, tallyVote } from "../data/eu";
+
+		const root = document.querySelector<HTMLElement>("[data-majority]");
+
+		if (root) {
+			const statesValue = root.querySelector<HTMLElement>("[data-meter-states]")!;
+			const statesFill = root.querySelector<HTMLElement>("[data-meter-states-fill]")!;
+			const populationValue = root.querySelector<HTMLElement>("[data-meter-population]")!;
+			const populationFill = root.querySelector<HTMLElement>("[data-meter-population-fill]")!;
+			const verdict = root.querySelector<HTMLElement>("[data-meter-verdict]")!;
+			const chips = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-vote-chip]"));
+			const scenarios = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-vote-scenario]"));
+			const points = new Intl.NumberFormat("en-US", {
+				minimumFractionDigits: 1,
+				maximumFractionDigits: 1,
+			});
+			const yes = new Set(
+				chips.filter((chip) => chip.getAttribute("aria-pressed") === "true").map((chip) => chip.dataset.voteChip!),
+			);
+
+			const sameSet = (codes: string[]) => codes.length === yes.size && codes.every((code) => yes.has(code));
+
+			const render = () => {
+				const tally = tallyVote([...yes]);
+				const short = [];
+				if (tally.statesShort > 0) {
+					short.push(`${tally.statesShort} ${tally.statesShort === 1 ? "country" : "countries"}`);
+				}
+				if (tally.populationShortPoints > 0) {
+					short.push(`${points.format(tally.populationShortPoints)} points of population`);
+				}
+
+				statesValue.textContent = String(tally.states);
+				populationValue.textContent = `${points.format(tally.populationShare)}%`;
+				statesFill.style.transform = `scaleX(${tally.states / EU_MEMBER_STATES})`;
+				populationFill.style.transform = `scaleX(${tally.populationShare / 100})`;
+				verdict.textContent = tally.passes ? "Passes" : `Short by ${short.join(" and ")}`;
+				verdict.classList.toggle("is-pass", tally.passes);
+
+				chips.forEach((chip) => {
+					const on = yes.has(chip.dataset.voteChip!);
+					chip.setAttribute("aria-pressed", on ? "true" : "false");
+					chip.querySelector(".vote-chip__state")!.textContent = on ? "Yes" : "No";
+				});
+				scenarios.forEach((button) => {
+					const codes = button.dataset.voteScenario!.split(",");
+					button.setAttribute("aria-pressed", sameSet(codes) ? "true" : "false");
+				});
+			};
+
+			chips.forEach((chip) => {
+				chip.addEventListener("click", () => {
+					const code = chip.dataset.voteChip!;
+					if (yes.has(code)) yes.delete(code);
+					else yes.add(code);
+					render();
+				});
+			});
+			scenarios.forEach((button) => {
+				button.addEventListener("click", () => {
+					yes.clear();
+					button.dataset.voteScenario!.split(",").forEach((code) => yes.add(code));
+					render();
+				});
+			});
+		}
 	</script>
 </Layout>
