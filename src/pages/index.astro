@@ -242,7 +242,7 @@ const renderStatusClass = (row: CountryOpportunity) =>
 						<span>Approval scope</span>
 						<strong id="approval-scope-value">{initialScope.label}</strong>
 					</div>
-					<div class="scope-picker" role="radiogroup" aria-label="Approval scope">
+					<div class="scope-picker" role="group" aria-label="Approval scope">
 						{
 							fleetScopes.map((scope) => (
 								<button
