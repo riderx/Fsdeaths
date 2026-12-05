@@ -379,7 +379,9 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 .impact-stage__countdown-value {
 	font-family: var(--display-font);
-	font-size: clamp(2.8rem, 6vw, 4.9rem);
+	font-size: clamp(2rem, 3.6vw, 3rem);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
 	font-weight: 500;
 	line-height: 0.9;
 	letter-spacing: -0.02em;
@@ -420,7 +422,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 	font-weight: 500;
 	letter-spacing: 0.01em;
 	color: #ffffff;
-	opacity: 0.12;
+	opacity: 0;
 	transform: scale(0.72) rotate(-10deg);
 }
 .impact-stage__stamp {
@@ -929,7 +931,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 	100% { transform: translateX(0) rotate(0deg); }
 }
 @keyframes burstPop {
-	0%, 42%, 100% { opacity: 0.12; transform: scale(0.72) rotate(-10deg); }
+	0%, 42%, 100% { opacity: 0; transform: scale(0.72) rotate(-10deg); }
 	54% { opacity: 1; transform: scale(1.08) rotate(-6deg); }
 	70% { opacity: 0.84; transform: scale(0.96) rotate(-8deg); }
 }
@@ -973,7 +975,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 		top: 0.8rem;
 	}
 	.impact-stage__countdown-value {
-		font-size: clamp(2.4rem, 11vw, 3.6rem);
+		font-size: clamp(2rem, 9vw, 2.75rem);
 	}
 	.impact-stage__car {
 		left: auto;
